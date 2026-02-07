@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRIT Results Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #FF8C00, #FF4500);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #FF8C00, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .results-section {
+            flex: 1;
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
+            color: #FF8C00;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #FF4500;
+        }
+
+        /* Form Styles */
+        .form-container {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+            font-size: 16px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+            background-color: white;
+        }
+
+        .form-control:focus {
+            border-color: #FF4500;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.2);
+        }
+
+        /* Date of Birth Input - Improved */
+        .dob-container {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .dob-select {
+            flex: 1;
+            padding: 15px;
+            padding-left: 15px;
+            text-align: center;
+        }
+
+        .dob-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .year-select {
+            padding: 15px;
+            padding-left: 50px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #FF8C00, #FF4500);
+            color: white;
+            flex: 1;
+            margin-right: 15px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9e9e9;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #fff8f0;
+            border-left: 4px solid #FF4500;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 30px;
+        }
+
+        .info-box h3 {
+            color: #FF8C00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+        }
+
+        .notice-board, .quick-links {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .notice-board h3, .quick-links h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #FF8C00;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .notice-item:last-child {
+            border-bottom: none;
+        }
+
+        .notice-item h4 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .notice-item p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .notice-date {
+            display: inline-block;
+            background-color: #fff8f0;
+            color: #FF8C00;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .quick-links ul {
+            list-style: none;
+        }
+
+        .quick-links li {
+            margin-bottom: 15px;
+        }
+
+        .quick-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #555;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .quick-links a:hover {
+            background-color: #fff8f0;
+            color: #FF8C00;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffdd00;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Patience Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: modalFade 0.3s;
+            text-align: center;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(to right, #FF8C00, #FF4500);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 40px 30px;
+        }
+
+        .patience-message {
+            font-size: 22px;
+            color: #FF8C00;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .patience-submessage {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .angry-emoji {
+            font-size: 60px;
+            margin: 20px 0;
+            animation: shake 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .modal-ok {
+            background: linear-gradient(to right, #FF8C00, #FF4500);
+            color: white;
+        }
+
+        .modal-ok:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        /* Result Modal */
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: modalFade 0.3s;
+        }
+
+        .result-header {
+            background: linear-gradient(to right, #FF8C00, #FF4500);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+        }
+
+        .close-result-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .result-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .result-details {
+            margin-bottom: 30px;
+        }
+
+        .result-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-label {
+            flex: 0 0 200px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            flex: 1;
+            color: #333;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-table th {
+            background-color: #fff8f0;
+            padding: 15px;
+            text-align: left;
+            color: #FF8C00;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .result-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .result-summary {
+            background-color: #fff8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-summary div {
+            text-align: center;
+        }
+
+        .result-summary .total {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FF8C00;
+        }
+
+        .result-summary .label {
+            font-size: 14px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-primary {
+                margin-right: 0;
+            }
+            
+            .result-row {
+                flex-direction: column;
+            }
+            
+            .result-label {
+                margin-bottom: 5px;
+            }
+            
+            .result-summary {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .dob-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo">S</div>
+                <div class="logo-text">
+                    <h1>SRIT Results Portal</h1>
+                    <p>Official Results Portal for SRIT University</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-graduation-cap"></i> Students</a>
+                <a href="#"><i class="fas fa-chart-bar"></i> Results</a>
+                <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#"><i class="fas fa-phone-alt"></i> Contact</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Results Section -->
+            <section class="results-section">
+                <h2 class="section-title"><i class="fas fa-search"></i> Check Your Results</h2>
+                <p>Enter your details below to view your SRIT examination results.</p>
+                
+                <div class="form-container">
+                    <form id="resultForm">
+                        <div class="form-group">
+                            <label for="hallTicket">Hall Ticket Number</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-id-card"></i>
+                                <input type="text" id="hallTicket" class="form-control" placeholder="Enter your 10-digit hall ticket number" required>
+                            </div>
+                            <div class="error-message" id="hallTicketError">
+                                <i class="fas fa-exclamation-circle"></i> Please enter a valid hall ticket number
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div class="dob-container">
+                                    <!-- Day Dropdown -->
+                                    <select id="dob-day" class="form-control dob-select" required>
+                                        <option value="">Day</option>
+                                    </select>
+                                    <!-- Month Dropdown -->
+                                    <select id="dob-month" class="form-control dob-select" required>
+                                        <option value="">Month</option>
+                                    </select>
+                                    <!-- Year Dropdown -->
+                                    <select id="dob-year" class="form-control dob-select" required>
+                                        <option value="">Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="dob-label">Select Day, Month & Year</div>
+                            <div class="error-message" id="dobError">
+                                <i class="fas fa-exclamation-circle"></i> Please select a valid date of birth
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year">Examination Year</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <select id="year" class="form-control year-select" required>
+                                    <option value="" selected disabled>Select Year</option>
+                                </select>
+                            </div>
+                            <div class="error-message" id="yearError">
+                                <i class="fas fa-exclamation-circle"></i> Please select an examination year
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="getResultsBtn" disabled>
+                                <i class="fas fa-check-circle"></i> Get Results
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="info-box">
+                    <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                    <ul>
+                        <li>Enter your 10-digit Hall Ticket Number as mentioned on your admit card.</li>
+                        <li>Make sure to select the correct examination year (2023-2025 batches available).</li>
+                        <li>If you face any issues, contact the examination cell at results@srit.edu.in</li>
+                        <li>Results are provisional. Original mark sheets will be issued by the university.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="notice-board">
+                    <h3><i class="fas fa-bullhorn"></i> Latest Notices</h3>
+                    <div class="notice-item">
+                        <h4>2025 Batch Results Declared</h4>
+                        <p>Final year examination results for 2025 batch have been published today.</p>
+                        <span class="notice-date">25 June 2025</span>
+                    </div>
+                    <div class="notice-item">
+                        <h4>2024 Batch Revaluation Results</h4>
+                        <p>Revaluation results for 2024 batch examinations are now available.</p>
+                        <span class="notice-date">15 June 2025</span>
+                    </div>
+                    <div class="notice-item">
+                        <h4>2025 Supplementary Exams</h4>
+                        <p>Schedule for 2025 supplementary examinations has been released.</p>
+                        <span class="notice-date">10 June 2025</span>
+                    </div>
+                    <div class="notice-item">
+                        <h4>Certificate Distribution - 2025</h4>
+                        <p>Original certificates for 2025 batch will be distributed from 1st August 2025.</p>
+                        <span class="notice-date">1 June 2025</span>
+                    </div>
+                </div>
+                
+                <div class="quick-links">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-university"></i> University Website</a></li>
+                        <li><a href="#"><i class="fas fa-download"></i> Download Admit Card</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Syllabus & Curriculum</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQs</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact Examination Cell</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Sitemap</a>
+                <a href="#">Help Desk</a>
+            </div>
+            <p class="copyright">© 2025 SRIT Results Portal. All Rights Reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Patience Modal -->
+    <div class="modal" id="patienceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Attention!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="angry-emoji">😠</div>
+                <div class="patience-message">Don't you have patience, bidda?</div>
+                <div class="patience-submessage">
+                    Results are being processed and will be available soon.<br>
+                    Please wait for the official announcement from the examination cell.
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-ok" id="okButton">OK, I'll wait</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Modal (Hidden - For future use) -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-header">
+                <h2><i class="fas fa-award"></i> Examination Results</h2>
+                <button class="close-result-modal">&times;</button>
+            </div>
+            <div class="result-body">
+                <!-- Result content would go here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const resultForm = document.getElementById('resultForm');
+        const resetBtn = document.getElementById('resetBtn');
+        const getResultsBtn = document.getElementById('getResultsBtn');
+        const patienceModal = document.getElementById('patienceModal');
+        const resultModal = document.getElementById('resultModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const closeResultModalBtn = document.querySelector('.close-result-modal');
+        const okButton = document.getElementById('okButton');
+        
+        // Error message elements
+        const hallTicketError = document.getElementById('hallTicketError');
+        const dobError = document.getElementById('dobError');
+        const yearError = document.getElementById('yearError');
+        
+        // Form input elements
+        const hallTicketInput = document.getElementById('hallTicket');
+        const daySelect = document.getElementById('dob-day');
+        const monthSelect = document.getElementById('dob-month');
+        const yearSelect = document.getElementById('dob-year');
+        const examYearSelect = document.getElementById('year');
+        
+        // Initialize date dropdowns
+        function initializeDateDropdowns() {
+            // Populate days (1-31)
+            for (let day = 1; day <= 31; day++) {
+                const option = document.createElement('option');
+                option.value = day < 10 ? '0' + day : day.toString();
+                option.textContent = day;
+                daySelect.appendChild(option);
+            }
+            
+            // Populate months
+            const months = [
+                {value: '01', name: 'January'}, {value: '02', name: 'February'},
+                {value: '03', name: 'March'}, {value: '04', name: 'April'},
+                {value: '05', name: 'May'}, {value: '06', name: 'June'},
+                {value: '07', name: 'July'}, {value: '08', name: 'August'},
+                {value: '09', name: 'September'}, {value: '10', name: 'October'},
+                {value: '11', name: 'November'}, {value: '12', name: 'December'}
+            ];
+            
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month.value;
+                option.textContent = month.name;
+                monthSelect.appendChild(option);
+            });
+            
+            // Populate years (1980 to current year - 16 for minimum age 16)
+            const currentYear = new Date().getFullYear();
+            const startYear = 1980;
+            
+            for (let year = currentYear - 16; year >= startYear; year--) {
+                const option = document.createElement('option');
+                option.value = year.toString();
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            }
+            
+            // Set default values (example: 15th August 2004)
+            daySelect.value = '15';
+            monthSelect.value = '08';
+            yearSelect.value = '2004';
+        }
+        
+        // Initialize examination year dropdown
+        function initializeExamYearDropdown() {
+            // Clear existing options
+            examYearSelect.innerHTML = '<option value="" selected disabled>Select Year</option>';
+            
+            // Populate years from 2023 to 2025
+            for (let year = 2025; year >= 2023; year--) {
+                const option = document.createElement('option');
+                option.value = year.toString();
+                option.textContent = year;
+                examYearSelect.appendChild(option);
+            }
+            
+            // Set default to 2025
+            examYearSelect.value = '2025';
+        }
+        
+        // Validate form inputs
+        function validateForm() {
+            let isValid = true;
+            
+            // Reset error messages
+            hallTicketError.style.display = 'none';
+            dobError.style.display = 'none';
+            yearError.style.display = 'none';
+            
+            // Validate hall ticket number
+            if (!hallTicketInput.value.trim() || hallTicketInput.value.trim().length < 5) {
+                hallTicketError.style.display = 'flex';
+                isValid = false;
+            }
+            
+            // Validate date of birth
+            if (!daySelect.value || !monthSelect.value || !yearSelect.value) {
+                dobError.style.display = 'flex';
+                isValid = false;
+            } else {
+                // Additional validation for valid date (e.g., February 31)
+                const day = parseInt(daySelect.value);
+                const month = parseInt(monthSelect.value);
+                const year = parseInt(yearSelect.value);
+                
+                if (month === 2) {
+                    // Check for leap year
+                    const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+                    if (day > 29 || (day === 29 && !isLeapYear)) {
+                        dobError.style.display = 'flex';
+                        dobError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Invalid date for February';
+                        isValid = false;
+                    }
+                } else if ((month === 4 || month === 6 || month === 9 || month === 11) && day > 30) {
+                    dobError.style.display = 'flex';
+                    dobError.innerHTML = '<i class="fas fa-exclamation-circle"></i> This month has only 30 days';
+                    isValid = false;
+                }
+            }
+            
+            // Validate examination year
+            if (!examYearSelect.value) {
+                yearError.style.display = 'flex';
+                isValid = false;
+            }
+            
+            // Enable/disable submit button
+            getResultsBtn.disabled = !isValid;
+            
+            return isValid;
+        }
+        
+        // Show patience message
+        function showPatienceMessage() {
+            patienceModal.style.display = 'flex';
+        }
+        
+        // Form Submit Handler
+        resultForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show patience message instead of results
+            showPatienceMessage();
+            
+            // Optional: You could also show results after a delay
+            // setTimeout(() => {
+            //     patienceModal.style.display = 'none';
+            //     showResults();
+            // }, 3000);
+        });
+        
+        // Reset Form
+        resetBtn.addEventListener('click', function() {
+            resultForm.reset();
+            
+            // Reset date dropdowns to default
+            daySelect.value = '15';
+            monthSelect.value = '08';
+            yearSelect.value = '2004';
+            examYearSelect.value = '2025';
+            
+            // Reset error messages
+            hallTicketError.style.display = 'none';
+            dobError.style.display = 'none';
+            yearError.style.display = 'none';
+            
+            // Disable submit button
+            getResultsBtn.disabled = true;
+        });
+        
+        // Close Patience Modal
+        closeModalBtn.addEventListener('click', function() {
+            patienceModal.style.display = 'none';
+        });
+        
+        // Close Result Modal
+        closeResultModalBtn.addEventListener('click', function() {
+            resultModal.style.display = 'none';
+        });
+        
+        // OK Button in Patience Modal
+        okButton.addEventListener('click', function() {
+            patienceModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if(e.target === patienceModal) {
+                patienceModal.style.display = 'none';
+            }
+            if(e.target === resultModal) {
+                resultModal.style.display = 'none';
+            }
+        });
+        
+        // Real-time form validation
+        hallTicketInput.addEventListener('input', validateForm);
+        daySelect.addEventListener('change', validateForm);
+        monthSelect.addEventListener('change', validateForm);
+        yearSelect.addEventListener('change', validateForm);
+        examYearSelect.addEventListener('change', validateForm);
+        
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeDateDropdowns();
+            initializeExamYearDropdown();
+            validateForm(); // Initial validation to set button state
+            
+            // Add a fun Easter egg - if user tries to submit too quickly
+            let submitAttempts = 0;
+            const originalSubmit = resultForm.onsubmit;
+            
+            resultForm.addEventListener('submit', function(e) {
+                submitAttempts++;
+                
+                // After 3 attempts, show a different message
+                if (submitAttempts >= 3) {
+                    e.preventDefault();
+                    
+                    // Change the message for impatient users
+                    const message = document.querySelector('.patience-message');
+                    const submessage = document.querySelector('.patience-submessage');
+                    const emoji = document.querySelector('.angry-emoji');
+                    
+                    message.textContent = "REALLY?! Still no patience?";
+                    submessage.textContent = "Results will be ready when they're ready. Stop trying!";
+                    emoji.textContent = "🤬";
+                    
+                    showPatienceMessage();
+                    submitAttempts = 0; // Reset counter
+                    
+                    return false;
+                }
+            });
+        });
+        
+        // Add animation to form elements on focus
+        const formInputs = document.querySelectorAll('.form-control, .dob-select');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.borderColor = '#FF8C00';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+                this.style.borderColor = '#e0e0e0';
+            });
+        });
+        
+        // Add hover effect to buttons
+        const buttons = document.querySelectorAll('.btn, .modal-btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                if (!this.disabled) {
+                    this.style.transform = 'translateY(-2px)';
+                }
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                if (!this.disabled) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
